@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premier Schools Exhibition</title>
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/logos.css" />
+    <link rel="stylesheet" href="./css/choose-school.css" />
+    <link rel="stylesheet" href="./css/appointment.css" />
+    <link rel="stylesheet" href="./css/must-visit.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+  </head>
+
+  <body>
+
+    <div data-include="./html/header.html"></div>
+
+    <main id="main-content">
+      <div data-include="./html/hero.html"></div>
+      <div data-include="./html/logos.html"></div>
+      <div data-include="./html/choose-school.html"></div>
+      <div data-include="./html/appointment.html"></div>
+      <div data-include="./html/must-visit.html"></div>
+    </main>
+
+    <div data-include="./html/footer.html"></div>
+
+    <!-- JS FILES FIRST -->
+    <!-- <script src="./js/hero-slider.js"></script> -->
+    <script src="./js/choose-school.js"></script>
+    <script src="./js/must-visit.js"></script>
+
+    <!-- LOAD PARTIALS ONCE + INIT -->
+    <script>
+      const includes = document.querySelectorAll("[data-include]");
+
+      Promise.all(
+        Array.from(includes).map((el) =>
+          fetch(el.getAttribute("data-include"))
+            .then((res) => res.text())
+            .then((html) => {
+              el.innerHTML = html;
+            })
+        )
+      ).then(() => {
+        /* HEADER SCROLL */
+        const header = document.querySelector(".header");
+        if (header) {
+          window.addEventListener("scroll", () => {
+            header.classList.toggle("is-scrolled", window.scrollY > 10);
+          });
+        }
+
+        /* MUST VISIT SLIDER INIT */
+        if (typeof initMustVisitSlider === "function") {
+          initMustVisitSlider();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,126 @@
+.appointment {
+  background: linear-gradient(
+    -45deg,
+    #EAD7FF00 0%,
+    #EAD7FF 100%
+  );
+  overflow: hidden;
+}
+
+.appointment__container {
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  /* padding: 80px 20px; */
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  /* gap: 40px; */
+}
+.appointment__content{
+    padding: 10px 30px;
+}
+
+/* CONTENT */
+.appointment__eyebrow {
+  color: #7a2ea8;
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.appointment__title {
+  font-size: 42px;
+  line-height: 1.2;
+  color: #2b004f;
+  margin-bottom: 12px;
+}
+
+.appointment__subtitle {
+  font-size: 18px;
+  color: #7a2ea8;
+  margin-bottom: 28px;
+}
+
+/* BUTTON */
+.appointment__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px 22px;
+  border: 2px solid #2b004f;
+  border-radius: 6px;
+
+  color: #2b004f;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+
+  transition: all 0.3s ease;
+}
+
+.appointment__button:hover,
+.appointment__button:focus-visible {
+  background: #2b004f;
+  color: #ffffff;
+  outline: none;
+}
+
+.appointment__icon {
+  font-size: 14px;
+}
+
+/* IMAGE */
+.appointment__media {
+  position: relative;
+}
+
+.appointment__media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+.appointment__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    #f3ddff 0%,
+    rgba(243, 221, 255, 0.9) 20%,
+    rgba(243, 221, 255, 0.6) 40%,
+    rgba(243, 221, 255, 0.25) 55%,
+    rgba(243, 221, 255, 0) 70%
+  );
+
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .appointment__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .appointment__title {
+    font-size: 32px;
+  }
+
+  .appointment__media {
+    margin-top: 32px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .appointment__button {
+    transition: none;
+  }
+}

@@ -1,0 +1,101 @@
+.logos {
+  background: #ffffff;
+  padding: 20px;
+}
+
+.logos__container {
+  margin: 0 auto;
+}
+
+.logos__title {
+  text-align: center;
+  font-size: 32px;
+  color: #3b0066;
+  margin-bottom: 40px;
+}
+
+/* ROW */
+.logos__row {
+  overflow: hidden;
+  margin-bottom: 24px;
+  outline: none;
+}
+
+/* TRACK */
+.logos__track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.school_logo_container{
+    min-width: 200px;
+    border: 1px solid #E8E7E7;
+    border-radius: 10px;
+    display: flex;
+  padding: 10px;
+   
+}
+
+/* LOGO */
+.logos__track img {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+   margin: auto;
+}
+
+/* DIRECTIONS */
+.logos__row--left .logos__track {
+  animation-name: logos-left;
+}
+
+.logos__row--right .logos__track {
+  animation-name: logos-right;
+}
+
+/* PAUSE ON HOVER / FOCUS */
+.logos__row:hover .logos__track,
+.logos__row:focus-within .logos__track {
+  animation-play-state: paused;
+}
+
+/* KEYFRAMES */
+@keyframes logos-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes logos-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .logos__track {
+    animation: none;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .logos__track {
+    gap: 40px;
+  }
+
+  .logos__track img {
+    height: 48px;
+  }
+}

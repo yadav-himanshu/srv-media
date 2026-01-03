@@ -1,0 +1,92 @@
+/* HEADER BASE */
+.header {
+  position: fixed;       /* ALWAYS visible */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background-color: #ffffff;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* SUBTLE MIXED BG AFTER SCROLL */
+.header.is-scrolled {
+  background: linear-gradient(
+    180deg,
+    #3B269C 0%,
+    #3B269C 60%,
+    #432FA3 100%
+  );
+  box-shadow: 0 6px 18px rgba(59, 38, 156, 0.25);
+
+}
+
+/* CONTAINER */
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.header__logo-img {
+    position: absolute;
+  height: 80px;
+  width: auto;
+  display: block;
+}
+.header.is-scrolled .header__logo-img{
+    position:static;
+    height: 50px;
+}
+
+/* CTA BUTTON */
+.header__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 18px;
+  background-color: #3B269C;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* BUTTON SWITCH AFTER SCROLL */
+.header.is-scrolled .header__button {
+  background-color: #ffffff;
+  color: #3B269C;
+}
+
+/* ICON */
+.header__button-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* HOVER */
+.header__button:hover {
+  transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header__container {
+    padding: 12px 16px;
+  }
+
+  .header__logo-img {
+    height: 40px;
+  }
+}
